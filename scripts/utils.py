@@ -255,8 +255,14 @@ def connect_wifi():
         sock (socket.socket instance): Listening socke, accepts connections
     """
 
-    hostname = socket.gethostname()
-    local_ip = socket.gethostbyname(hostname)
+    if sys.platform == "darwin":  # Mac
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            # Sends no data, only selects the outgoing network interface
+            s.connect(("8.8.8.8", 80))
+            local_ip = s.getsockname()[0]
+    else:
+        hostname = socket.gethostname()
+        local_ip = socket.gethostbyname(hostname)
 
     # Useful to keep that so we don't have to manually push
     # the new IP address in the Tag.
