@@ -1,6 +1,7 @@
 scripts/__pycache__/
 experiments/
 spatial_pedagogy_venv/
+venv_pedagogie/
 secrets.h
 .pio
 .vscode/.browse.c_cpp.db*

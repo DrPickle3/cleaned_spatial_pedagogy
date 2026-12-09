@@ -9,6 +9,10 @@ def build_arg_parser():
     )    
     p.add_argument('--display', action='store_true',
                     help='Display real time graphic of position and Anchors')
+    p.add_argument('--clear', action='store_true',
+                    help='Clear the CSV file before writing new data')
+    p.add_argument('--config', type=str, default='../Config/config.json',
+                    help='Path to the configuration file')
     return p
 
 
@@ -19,8 +23,8 @@ def main():
 
     sock = utils.connect_wifi()
     args.display and utils.screen_init()
-    # utils.clear_file()
-    utils.load_anchors()
+    args.clear and utils.clear_file()
+    utils.load_anchors(args.config)
     utils.setup_logging()
 
     try:
