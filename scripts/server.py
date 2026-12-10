@@ -11,7 +11,7 @@ def build_arg_parser():
                     help='Display real time graphic of position and Anchors')
     p.add_argument('--clear', action='store_true',
                     help='Clear the CSV file before writing new data')
-    p.add_argument('--config', type=str, default='../Config/config.json',
+    p.add_argument('--config', type=str, default='Config/config.json',
                     help='Path to the configuration file')
     return p
 
