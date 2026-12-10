@@ -20,7 +20,7 @@ TCP_PORT = 5000
 meter2pixel = 50   # Ususally always fit in the window (real-time only)
                     # Decrease this number if the anchors are at more than 3-4 meters apart
 
-filename = "../logs/positions.csv" # Will always write in this file
+filename = "logs/positions.csv" # Will always write in this file
 
 # Put this value to 2 if doing the antennas calibration
 minimum_anchors_for_position = 3    # maximum precision
